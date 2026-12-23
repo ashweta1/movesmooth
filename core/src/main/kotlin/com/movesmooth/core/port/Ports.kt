@@ -29,6 +29,18 @@ interface RouteSource {
     suspend fun candidates(request: TripRequest): List<TripPlan>
 }
 
+/** Why no plan could be fetched. The app turns each one into words. */
+enum class RouteProblem { OFFLINE, KEY_REJECTED, LIMIT_REACHED, UNAVAILABLE }
+
+class RouteException(val problem: RouteProblem, val serviceMessage: String?) : Exception(serviceMessage ?: problem.name)
+
+interface HttpClient {
+    /** Throws [RouteException] with [RouteProblem.OFFLINE] when the server can't be reached. */
+    suspend fun postJson(url: String, headers: Map<String, String>, body: String): HttpResponse
+}
+
+class HttpResponse(val code: Int, val body: String)
+
 /** Delays and cancellations for the transit legs of a plan. */
 interface LiveFeed {
     fun updates(plan: TripPlan): Flow<LiveUpdate>

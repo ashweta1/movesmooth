@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.movesmooth.app.ui.PlannerState
 import com.movesmooth.app.ui.common.Panel
-import com.movesmooth.app.ui.common.SampleDataNote
+import com.movesmooth.app.ui.common.DataNote
 import com.movesmooth.app.ui.common.ScreenHeader
 import com.movesmooth.app.ui.common.TripStrip
 import com.movesmooth.app.ui.common.asDayAndTime
@@ -36,7 +36,7 @@ fun OptionsScreen(state: PlannerState, now: Long, onBack: () -> Unit, onSelect: 
             modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (state.options.any { it.plan.hasSampleData }) SampleDataNote()
+            DataNote(isSample = state.options.any { it.plan.hasSampleData })
             state.options.forEach { option -> OptionCard(option, now) { onSelect(option.plan) } }
         }
     }

@@ -6,11 +6,15 @@ import com.movesmooth.app.data.AndroidPlaceSearch
 import com.movesmooth.app.data.PrefsTripStore
 import com.movesmooth.app.data.SettingsStore
 import com.movesmooth.app.data.SystemClock
+import com.movesmooth.app.data.UrlConnectionHttp
 import com.movesmooth.app.trip.LeaveAlarms
 import com.movesmooth.app.trip.TripTracker
 import com.movesmooth.core.booking.RideProvider
 import com.movesmooth.core.booking.UberHandoffProvider
 import com.movesmooth.core.booking.WaymoHandoffProvider
+import com.movesmooth.core.google.GoogleRouteSource
+import com.movesmooth.core.model.TripPlan
+import com.movesmooth.core.model.TripRequest
 import com.movesmooth.core.planning.TripPlanner
 import com.movesmooth.core.port.Clock
 import com.movesmooth.core.port.LocationSource
@@ -22,7 +26,7 @@ import com.movesmooth.core.sample.SampleRouteSource
 /**
  * The one place where interfaces meet implementations.
  *
- * To move from sample data to real data, replace [routeSource] and [liveFeed] here.
+ * Delays are still simulated. To connect a real feed, replace [liveFeed] here.
  */
 class AppContainer(context: Context) {
     private val app = context.applicationContext
@@ -32,7 +36,16 @@ class AppContainer(context: Context) {
     val location: LocationSource = AndroidLocationSource(app)
     val places: PlaceSearch = AndroidPlaceSearch(app)
 
-    private val routeSource: RouteSource = SampleRouteSource()
+    private val http = UrlConnectionHttp()
+
+    /** Real routes once a Google key is saved in Settings, sample ones until then. */
+    private val routeSource = object : RouteSource {
+        override suspend fun candidates(request: TripRequest): List<TripPlan> {
+            val key = settings.current.value.googleKey
+            val source = if (key.isBlank()) SampleRouteSource() else GoogleRouteSource(http, key)
+            return source.candidates(request)
+        }
+    }
     val liveFeed = SampleLiveFeed()
     val planner = TripPlanner(routeSource)
 

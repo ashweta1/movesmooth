@@ -11,6 +11,7 @@ import com.movesmooth.core.model.TripRequest
 import com.movesmooth.core.model.minutes
 import com.movesmooth.core.planning.LegFactory
 import com.movesmooth.core.planning.PlanBuilder
+import com.movesmooth.core.planning.RideEstimate
 import com.movesmooth.core.planning.streetMetersTo
 import com.movesmooth.core.port.RouteSource
 import kotlin.math.roundToInt
@@ -96,10 +97,9 @@ class SampleRouteSource(
 
     private fun rideHail(from: Place, to: Place, meters: Int): LegFactory {
         val drive = driveMinutes(meters)
-        val estimate = 350 + meters / 1609.0 * 165 + drive * 32
-        val price = PriceRange((maxOf(800.0, estimate * 0.85)).roundToDollar(), (maxOf(1100.0, estimate * 1.25)).roundToDollar())
+        val price = RideEstimate.price(meters, drive)
         // Waiting for the car counts as part of the leg, so nobody is told to leave too late.
-        return simple(TravelMode.RIDE_HAIL, from, to, meters, PICKUP_WAIT_MINUTES + drive, price, Payment.IN_RIDE_APP)
+        return simple(TravelMode.RIDE_HAIL, from, to, meters, RideEstimate.PICKUP_WAIT_MINUTES + drive, price, Payment.IN_RIDE_APP)
     }
 
     private fun bus(from: Place, to: Place, meters: Int) = simple(
@@ -132,13 +132,11 @@ class SampleRouteSource(
     }
 
     private fun atLeastOne(value: Double) = value.roundToInt().coerceAtLeast(1)
-    private fun Double.roundToDollar() = (this / 100).roundToInt() * 100
 
     private companion object {
         const val SHORT_WALK_METERS = 200
         const val MAX_TRANSFER_METERS = 250.0
         const val MAX_LOCAL_RIDE_METERS = 16_000
         const val MAX_BUS_METERS = 8_000
-        const val PICKUP_WAIT_MINUTES = 5
     }
 }

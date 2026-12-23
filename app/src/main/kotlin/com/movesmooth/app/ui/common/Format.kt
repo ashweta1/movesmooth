@@ -45,7 +45,7 @@ val TravelMode.label: String
         TravelMode.WALK -> "Walk"
         TravelMode.RIDE_HAIL -> "Ride"
         TravelMode.TRAIN -> "Train"
-        TravelMode.METRO -> "BART"
+        TravelMode.METRO -> "BART & metro"
         TravelMode.BUS -> "Bus"
         TravelMode.DRIVE -> "Own car"
     }

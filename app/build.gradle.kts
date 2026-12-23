@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -12,11 +13,22 @@ android {
         applicationId = "com.movesmooth.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         // Optional. Set UBER_CLIENT_ID in ~/.gradle/gradle.properties to credit rides to your Uber app.
         val uberClientId = providers.gradleProperty("UBER_CLIENT_ID").getOrElse("")
         buildConfigField("String", "UBER_CLIENT_ID", "\"$uberClientId\"")
+    }
+
+    signingConfigs {
+        // A shared test key with the standard public password, so every test build can update the
+        // last one. It protects nothing. A store release needs its own private key, never committed.
+        getByName("debug") {
+            storeFile = rootProject.file("signing/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

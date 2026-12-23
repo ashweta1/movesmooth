@@ -49,6 +49,12 @@ class SampleLine(
         )
     }
 
+    /** The fare between the stations closest to two points. */
+    fun fareNear(from: GeoPoint, to: GeoPoint, at: EpochMillis): Int {
+        fun closest(point: GeoPoint) = stations.minBy { it.place.point.metersTo(point) }
+        return fareCents(closest(from), closest(to), at)
+    }
+
     private fun nextDeparture(readyAt: EpochMillis, offsetMinutes: Int): EpochMillis {
         val interval = headwayMinutes * MINUTE_MS
         val phase = (offsetMinutes % headwayMinutes) * MINUTE_MS

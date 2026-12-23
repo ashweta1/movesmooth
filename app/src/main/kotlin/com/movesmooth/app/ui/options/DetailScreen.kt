@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.movesmooth.app.ui.common.LegRow
 import com.movesmooth.app.ui.common.Panel
-import com.movesmooth.app.ui.common.SampleDataNote
+import com.movesmooth.app.ui.common.DataNote
 import com.movesmooth.app.ui.common.ScreenHeader
 import com.movesmooth.app.ui.common.TripStrip
 import com.movesmooth.app.ui.common.asDayAndTime
@@ -61,7 +61,7 @@ fun DetailScreen(
                     LegRow(leg, rideApp)
                 }
             }
-            if (plan.hasSampleData) SampleDataNote()
+            DataNote(isSample = plan.hasSampleData)
         }
         Button(
             onClick = { askPermissions.launch(tripPermissions()) },

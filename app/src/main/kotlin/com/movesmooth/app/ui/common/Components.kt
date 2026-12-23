@@ -143,11 +143,12 @@ fun LegRow(leg: Leg, rideApp: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Shown wherever times could be mistaken for real ones. */
+/** Says where the times come from, so nobody mistakes sample times for real ones. */
 @Composable
-fun SampleDataNote(modifier: Modifier = Modifier) {
+fun DataNote(isSample: Boolean, modifier: Modifier = Modifier) {
     Text(
-        "Sample times and estimated prices. Check real departures before you travel.",
+        if (isSample) "Sample times and estimated prices. To see real ones, add a Google Maps key in Settings."
+        else "Routes and times from Google Maps. Ride prices and some fares are estimates. Live delays aren't connected yet.",
         modifier = modifier,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

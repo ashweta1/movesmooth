@@ -35,7 +35,7 @@ import com.movesmooth.app.data.ExternalApps
 import com.movesmooth.app.trip.TripService
 import com.movesmooth.app.ui.common.LegRow
 import com.movesmooth.app.ui.common.Panel
-import com.movesmooth.app.ui.common.SampleDataNote
+import com.movesmooth.app.ui.common.DataNote
 import com.movesmooth.app.ui.common.SectionTitle
 import com.movesmooth.app.ui.common.asTime
 import com.movesmooth.app.ui.common.confirmLabel
@@ -117,7 +117,7 @@ fun TripScreen(
                 }
             }
         }
-        if (session.plan.hasSampleData) SampleDataNote()
+        DataNote(isSample = session.plan.hasSampleData)
         if (BuildConfig.DEBUG) TryDisruptions(session, container)
     }
 }

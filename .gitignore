@@ -5,4 +5,5 @@ build/
 local.properties
 *.apk
 *.keystore
+!signing/debug.keystore
 .DS_Store

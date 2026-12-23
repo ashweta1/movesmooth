@@ -13,6 +13,8 @@ import kotlinx.serialization.json.Json
 data class AppSettings(
     val preferences: TravelPreferences = TravelPreferences(),
     val rideApp: RideProviderId = RideProviderId.UBER,
+    /** The traveller's own key. Kept only on this phone, never in the code or the build. */
+    val googleKey: String = "",
 )
 
 class SettingsStore(context: Context) {

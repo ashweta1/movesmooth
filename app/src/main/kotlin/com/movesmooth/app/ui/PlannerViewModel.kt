@@ -8,6 +8,8 @@ import com.movesmooth.core.model.RankedPlan
 import com.movesmooth.core.model.TripPlan
 import com.movesmooth.core.model.TripRequest
 import com.movesmooth.core.model.TripTime
+import com.movesmooth.core.port.RouteException
+import com.movesmooth.core.port.RouteProblem
 import com.movesmooth.core.sample.SampleNetwork
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -116,7 +118,12 @@ class PlannerViewModel(private val container: AppContainer) : ViewModel() {
                 now = now,
                 preferences = container.settings.current.value.preferences,
             )
-            val options = container.planner.options(request)
+            val options = try {
+                container.planner.options(request)
+            } catch (e: RouteException) {
+                mutable.update { it.copy(isPlanning = false, message = e.asMessage()) }
+                return@launch
+            }
             mutable.update {
                 it.copy(
                     isPlanning = false,
@@ -132,6 +139,14 @@ class PlannerViewModel(private val container: AppContainer) : ViewModel() {
     private fun noOptionsMessage(arriveBy: Long?) =
         if (arriveBy != null) "Nothing gets you there by then. Try a later time or allow more ways to travel."
         else "No way to get there with these settings. Allow more ways to travel."
+
+    private fun RouteException.asMessage(): String = when (problem) {
+        RouteProblem.OFFLINE -> "Can't reach Google Maps. Check your connection and try again."
+        RouteProblem.KEY_REJECTED -> "Google didn't accept the request. Check your key in Settings." +
+            serviceMessage?.let { " Google says: $it" }.orEmpty()
+        RouteProblem.LIMIT_REACHED -> "You've reached your Google request limit. Try again later."
+        RouteProblem.UNAVAILABLE -> "Google Maps isn't answering right now. Try again in a minute."
+    }
 
     fun select(plan: TripPlan) = mutable.update { it.copy(selected = plan) }
 
