@@ -55,6 +55,22 @@ final class WalkthroughTests: XCTestCase {
         picture("9-settings")
     }
 
+    /// Reaches the real Google service with a made-up key, which proves the connection and the message work.
+    func testWrongKeyIsExplained() {
+        app.buttons["Settings"].tap()
+        let key = app.secureTextFields.firstMatch
+        XCTAssertTrue(key.waitForExistence(timeout: 5))
+        key.tap()
+        key.typeText("not-a-real-key")
+        app.navigationBars.buttons.firstMatch.tap()
+        choose("Downtown Mountain View", in: "field-From")
+        choose("Dandelion Chocolate, Valencia", in: "field-To")
+        app.buttons["Show options"].tap()
+        let message = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Google didn't accept")).firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 20))
+        picture("10-wrong-key")
+    }
+
     private func choose(_ place: String, in field: String) {
         app.textFields[field].tap()
         let match = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", place)).firstMatch

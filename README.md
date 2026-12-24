@@ -1,18 +1,26 @@
 # Move Smooth
 
-Door-to-door trip planning and guidance for Android. It mixes walking, ride-hail, train, BART and bus, then walks you through the trip one step at a time.
+Door-to-door trip planning and guidance for Android and iPhone. It mixes walking, ride-hail, train, BART and bus, then walks you through the trip one step at a time.
 
 With a Google Maps key, routes, timetables and driving times are real. Without one, the app shows sample times. Ride prices are always estimates, and live delays are not connected yet.
 
-## Run it
+## Run it on an iPhone
 
-**Android Studio:** open this folder, let it sync, then press Run. Needs a phone or emulator on Android 8.0 or later.
+You need a Mac with Xcode 16 or newer, and Java 17 or newer (from adoptium.net, or included with Android Studio).
 
-**No computer set up for Android:** push this folder to a GitHub repository. The included workflow runs the tests and builds an installable APK. Find it under Actions > Build > Artifacts.
+1. Open `ios/MoveSmooth.xcodeproj`.
+2. In Xcode settings, add your Apple Account.
+3. Select the MoveSmooth target, open Signing & Capabilities, and choose your team.
+4. Connect the iPhone, choose it at the top of the window, and press Run.
+5. The first time, turn on Developer Mode and trust your account on the phone when it asks.
 
-**Command line:** `./gradlew :core:test :app:assembleDebug`
+With a free Apple Account the app stops opening after 7 days. Run it from Xcode again to renew it.
 
-To credit rides to your own Uber developer app, add `UBER_CLIENT_ID=...` to `~/.gradle/gradle.properties`.
+## Run it on Android
+
+Open this folder in Android Studio and press Run, or download the APK from Actions > Android > Artifacts. Needs Android 8.0 or later.
+
+Command line: `./gradlew :core:jvmTest :app:assembleDebug`. To credit rides to your own Uber developer app, add `UBER_CLIENT_ID=...` to `~/.gradle/gradle.properties`.
 
 ## Use real routes
 
@@ -34,17 +42,20 @@ Never put the key in this repository. The app keeps it only on the phone.
 | `core/booking` | Ride providers |
 | `core/google` | Real routes from Google, joined into mixed trips |
 | `core/sample` | Built-in Bay Area network and simulated delays |
+| `core/text` | All wording, shared by both apps |
+| `ios/MoveSmooth` | The iPhone app, in SwiftUI |
+| `ios/MoveSmoothUITests` | Taps through a whole trip in the simulator |
 | `app/data` | Android versions of location, address search, storage and opening other apps |
 | `app/trip` | Background tracking, notifications and leave alarms |
 | `app/ui` | Screens |
 | `app/AppContainer.kt` | Where interfaces are matched to implementations |
 
-`core` has no Android code, so it can be shared with an iOS app through Kotlin Multiplatform.
+Both apps use the same `core`, so a change to planning, trip rules or wording reaches both.
 
 ## Common changes
 
-- **Live delays:** write a `LiveFeed` and swap it in `AppContainer`.
+- **Live delays:** write a `LiveFeed`. Android connects it in `AppContainer`, iPhone in `TripTracker`.
 - **How options are ranked:** edit the weights at the bottom of `PlanRanker`.
-- **Any wording during a trip:** edit `ui/common/GuidanceText.kt`.
+- **Any wording during a trip:** edit `core/text/GuidanceText.kt`.
 
 Test builds show "12 min late" and "Cancelled" buttons on the trip screen so you can see how the app reacts.
