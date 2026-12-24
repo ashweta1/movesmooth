@@ -41,6 +41,12 @@ import com.movesmooth.app.ui.theme.color
 import com.movesmooth.core.model.Leg
 import com.movesmooth.core.model.TravelMode
 import com.movesmooth.core.model.TripPlan
+import com.movesmooth.core.text.asDuration
+import com.movesmooth.core.text.asText
+import com.movesmooth.core.text.asTime
+import com.movesmooth.core.text.label
+import com.movesmooth.core.text.paymentHint
+import com.movesmooth.core.text.title
 
 val TravelMode.icon: ImageVector
     get() = when (this) {

@@ -13,9 +13,9 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.movesmooth.app.MainActivity
 import com.movesmooth.app.R
-import com.movesmooth.app.ui.common.detail
-import com.movesmooth.app.ui.common.headline
-import com.movesmooth.app.ui.common.message
+import com.movesmooth.core.text.detail
+import com.movesmooth.core.text.headline
+import com.movesmooth.core.text.message
 import com.movesmooth.core.tracking.Guide
 import com.movesmooth.core.tracking.ReplanReason
 import com.movesmooth.core.tracking.TripSession

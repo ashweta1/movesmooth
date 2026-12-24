@@ -15,18 +15,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.movesmooth.app.ui.PlannerState
-import com.movesmooth.app.ui.common.Panel
 import com.movesmooth.app.ui.common.DataNote
+import com.movesmooth.app.ui.common.Panel
 import com.movesmooth.app.ui.common.ScreenHeader
 import com.movesmooth.app.ui.common.TripStrip
-import com.movesmooth.app.ui.common.asDayAndTime
-import com.movesmooth.app.ui.common.asDuration
-import com.movesmooth.app.ui.common.asText
-import com.movesmooth.app.ui.common.asTime
-import com.movesmooth.app.ui.common.changesText
-import com.movesmooth.app.ui.common.label
 import com.movesmooth.core.model.RankedPlan
 import com.movesmooth.core.model.TripPlan
+import com.movesmooth.core.text.asDayAndTime
+import com.movesmooth.core.text.asDuration
+import com.movesmooth.core.text.asText
+import com.movesmooth.core.text.asTime
+import com.movesmooth.core.text.changesText
+import com.movesmooth.core.text.label
 
 @Composable
 fun OptionsScreen(state: PlannerState, now: Long, onBack: () -> Unit, onSelect: (TripPlan) -> Unit) {

@@ -1,4 +1,4 @@
-package com.movesmooth.app.ui.common
+package com.movesmooth.core.text
 
 import com.movesmooth.core.model.Leg
 import com.movesmooth.core.model.Payment
@@ -9,7 +9,7 @@ import com.movesmooth.core.tracking.ReplanReason
 import com.movesmooth.core.tracking.Stage
 import com.movesmooth.core.tracking.TripSession
 
-/* All the words of the trip guide. The trip screen and the notifications share them. */
+/* All the words of the trip guide. Both apps use them, on the trip screen and in notifications. */
 
 fun Guidance.headline(session: TripSession): String {
     val leg = session.currentLeg

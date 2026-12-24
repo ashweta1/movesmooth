@@ -1,23 +1,19 @@
-package com.movesmooth.app.ui.common
+package com.movesmooth.core.text
 
 import com.movesmooth.core.model.EpochMillis
 import com.movesmooth.core.model.PlanTag
 import com.movesmooth.core.model.PriceRange
 import com.movesmooth.core.model.Priority
 import com.movesmooth.core.model.TravelMode
-import java.text.DateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
-fun EpochMillis.asTime(): String = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(this))
+/** "9:05 AM" or "09:05", following the phone's own setting. */
+expect fun EpochMillis.asTime(): String
+
+internal expect fun isSameDay(a: EpochMillis, b: EpochMillis): Boolean
 
 /** "9:05 AM", or "Tomorrow 9:05 AM" when it is not today. */
-fun EpochMillis.asDayAndTime(now: EpochMillis): String {
-    val day = Calendar.getInstance().also { it.timeInMillis = this }.get(Calendar.DAY_OF_YEAR)
-    val today = Calendar.getInstance().also { it.timeInMillis = now }.get(Calendar.DAY_OF_YEAR)
-    return if (day == today) asTime() else "Tomorrow ${asTime()}"
-}
+fun EpochMillis.asDayAndTime(now: EpochMillis): String =
+    if (isSameDay(this, now)) asTime() else "Tomorrow ${asTime()}"
 
 fun Int.asDuration(): String = when {
     this < 60 -> "$this min"
@@ -32,7 +28,7 @@ fun PriceRange.asText(): String = when {
 }
 
 private fun dollars(cents: Int): String =
-    if (cents % 100 == 0) "$${cents / 100}" else String.format(Locale.US, "$%.2f", cents / 100.0)
+    if (cents % 100 == 0) "$${cents / 100}" else "$${cents / 100}.${(cents % 100).toString().padStart(2, '0')}"
 
 fun changesText(changes: Int): String = when (changes) {
     0 -> "No changes"

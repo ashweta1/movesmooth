@@ -47,12 +47,12 @@ import com.movesmooth.app.ui.PlannerState
 import com.movesmooth.app.ui.PlannerViewModel
 import com.movesmooth.app.ui.common.Panel
 import com.movesmooth.app.ui.common.SectionTitle
-import com.movesmooth.app.ui.common.asTime
 import com.movesmooth.app.ui.common.icon
-import com.movesmooth.app.ui.common.label
 import com.movesmooth.core.model.Place
 import com.movesmooth.core.model.Priority
 import com.movesmooth.core.model.TravelMode
+import com.movesmooth.core.text.asTime
+import com.movesmooth.core.text.label
 import com.movesmooth.core.tracking.TripSession
 import java.util.Calendar
 

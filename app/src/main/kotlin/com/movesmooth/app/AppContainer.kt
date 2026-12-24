@@ -12,16 +12,11 @@ import com.movesmooth.app.trip.TripTracker
 import com.movesmooth.core.booking.RideProvider
 import com.movesmooth.core.booking.UberHandoffProvider
 import com.movesmooth.core.booking.WaymoHandoffProvider
-import com.movesmooth.core.google.GoogleRouteSource
-import com.movesmooth.core.model.TripPlan
-import com.movesmooth.core.model.TripRequest
-import com.movesmooth.core.planning.TripPlanner
+import com.movesmooth.core.planning.TripSearch
 import com.movesmooth.core.port.Clock
 import com.movesmooth.core.port.LocationSource
 import com.movesmooth.core.port.PlaceSearch
-import com.movesmooth.core.port.RouteSource
 import com.movesmooth.core.sample.SampleLiveFeed
-import com.movesmooth.core.sample.SampleRouteSource
 
 /**
  * The one place where interfaces meet implementations.
@@ -36,18 +31,8 @@ class AppContainer(context: Context) {
     val location: LocationSource = AndroidLocationSource(app)
     val places: PlaceSearch = AndroidPlaceSearch(app)
 
-    private val http = UrlConnectionHttp()
-
-    /** Real routes once a Google key is saved in Settings, sample ones until then. */
-    private val routeSource = object : RouteSource {
-        override suspend fun candidates(request: TripRequest): List<TripPlan> {
-            val key = settings.current.value.googleKey
-            val source = if (key.isBlank()) SampleRouteSource() else GoogleRouteSource(http, key)
-            return source.candidates(request)
-        }
-    }
+    val search = TripSearch(UrlConnectionHttp())
     val liveFeed = SampleLiveFeed()
-    val planner = TripPlanner(routeSource)
 
     private val rideProviders: List<RideProvider> =
         listOf(UberHandoffProvider(BuildConfig.UBER_CLIENT_ID), WaymoHandoffProvider())
